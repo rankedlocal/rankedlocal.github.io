@@ -68,6 +68,17 @@ a{color:inherit}
 .badge span{display:block;font-size:13px;color:#A9A296;font-weight:600}
 .badge b{font:800 clamp(22px,3vw,28px)/1.1 Inter}
 .bs{font:400 58px/1 'Bebas Neue';color:var(--sand);white-space:nowrap}.bs small{font-size:16px;color:#A9A296}
+#rl-optin-slot .formkit-form{max-width:none!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+#rl-optin-slot .formkit-form [data-style="clean"]{padding:0!important}
+#rl-optin-slot .formkit-header,#rl-optin-slot .formkit-subheader,#rl-optin-slot .formkit-guarantee,#rl-optin-slot .formkit-background,#rl-optin-slot .formkit-image{display:none!important}
+#rl-optin-slot .formkit-field:has(input[name^="fields["]){display:none!important}
+#rl-optin-slot .formkit-fields{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin:0!important}
+#rl-optin-slot .formkit-field{flex:1 1 220px!important;margin:0!important}
+#rl-optin-slot input.formkit-input{width:100%!important;min-height:46px!important;border:1.5px solid var(--line)!important;border-radius:10px!important;padding:0 12px!important;font:16px Inter!important;color:inherit!important;background:#fff!important}
+#rl-optin-slot .formkit-submit{flex:0 0 auto!important;margin:0!important;min-height:46px!important;border-radius:12px!important;background:var(--cyan)!important;color:#FFF7EE!important;font:800 16px Inter!important;padding:0!important;border:0!important}
+#rl-optin-slot .formkit-submit>span{padding:12px 18px!important;display:block}
+#rl-optin-slot .formkit-alert-success{color:var(--teal)!important;font-weight:700;background:none!important;border:0!important;padding:0!important;margin:10px 0 0!important}
+#rl-optin-slot .formkit-powered-by-convertkit-container{margin:8px 0 0!important;justify-content:flex-start!important}
 .rl-optin{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}.rl-optin label{display:block;font:800 17px Inter}.rl-optin p{margin:4px 0 10px;font-size:15px;color:var(--mute)}.rl-optin .orow{display:flex;gap:8px;flex-wrap:wrap}.rl-optin input{flex:1 1 220px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:16px Inter}.rl-optin button{min-height:46px;padding:10px 18px;font-size:16px}.rl-optin .rl-optin-msg{margin:10px 0 0;color:var(--teal);font-weight:700}
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .share .ghost{color:var(--teal);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px}
@@ -298,6 +309,16 @@ function render(){
  $("back").onclick=()=>{i=Math.max(0,i-1);render()};
  $("glabel").textContent=i?"Your score so far.":"Each yes adds 10 points.";
 }
+function rlKitForm(){return document.querySelector('form[data-uid="356007daf1"]')}
+function rlPark(){const f=rlKitForm(),h=document.getElementById("rl-kit-holder");if(f&&h)h.appendChild(f)}
+function rlMount(score,fixes,tries){const slot=document.getElementById("rl-optin-slot");if(!slot)return;const f=rlKitForm();
+ if(!f){if((tries||0)<40)setTimeout(()=>rlMount(score,fixes,(tries||0)+1),250);else document.getElementById("rl-optin").style.display="none";return}
+ const set=(n,val)=>{const el=f.querySelector('[name="'+n+'"]');if(el)el.value=val};
+ set("fields[score]",score);[0,1,2].forEach(k=>set("fields[fix"+(k+1)+"]",fixes[k]||""));
+ const em=f.querySelector('[name="email_address"]');if(em){em.placeholder="you@yourbusiness.com";em.setAttribute("autocomplete","email")}
+ const bt=f.querySelector('button[type="submit"],.formkit-submit');if(bt){const sp=bt.querySelector("span");(sp||bt).textContent="Email me my results"}
+ if(!f._rlT){f._rlT=1;f.addEventListener("submit",()=>{window.trk&&trk("email_optin",{score:+(f.querySelector('[name="fields[score]"]')||{}).value||0})},true)}
+ slot.innerHTML="";slot.appendChild(f)}
 function results(){
  const v=score(),b=bands.find(x=>v>=x[0]&&v<=x[1]);
  if(window._rlStarted&&!window._rlDone){window._rlDone=1;window.trk&&trk("quiz_complete",{score:v})}
@@ -312,9 +333,9 @@ function results(){
   '<p style="margin-top:10px">'+b[3]+'</p>'+
   (top.length?'<h3>Your first '+(top.length===1?'fix':top.length+' fixes')+', free</h3>'+top.map(o=>'<div class="fix"><b>'+o.q.fix[0]+'</b><p>'+o.q.fix[1]+'</p></div>').join('')+
   (miss.length>3?'<p class="small">'+(miss.length-3)+' more gap'+(miss.length-3>1?'s':'')+' found. Weakest area: '+esc(weakest)+'.</p>':''):'<p>You answered yes to everything. Keep the weekly rhythm going.</p>')+
-  '<form id="rl-optin" class="rl-optin"><label for="rl-email">Want this in your inbox?</label><p>I\'ll send your score and your top 3 fixes, plus a few short notes on knocking them out. Unsubscribe anytime.</p><div class="orow"><input id="rl-email" type="email" name="email_address" placeholder="you@yourbusiness.com" autocomplete="email" required><button class="btn" type="submit">Email me my results</button></div><p class="rl-optin-msg" hidden>Sent. Check your inbox.</p></form>'+'<div class="share"><button class="ghost" id="share">Copy my score</button><span class="small" id="shmsg">Know an owner who\'d score higher? Send it to them.</span></div><p style="margin-top:14px">'+(miss.length>3?'<b>Your first 3 fixes are above, free.</b> The $19 guide covers the other '+(miss.length-3)+' gap'+(miss.length-3>1?'s':'')+' too, plus a week-by-week plan with the texts and posts already written.':(miss.length?'<b>Those are your only gaps.</b> The $19 guide walks you through each one, then gives you a 20-minute weekly routine to stay ahead.':'<b>You\'re in great shape.</b> The $19 guide is the 20-minute weekly routine that keeps you there.'))+'</p><div class="row"><button class="ghost" id="redo">↺ Retake</button><a class="btn buy2" href="#kit">Get the full plan · $19</a></div>';
- $("rl-optin").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=new FormData(),fx=top.map(o=>o.q.fix[0]);d.append("email_address",f.email_address.value.trim());d.append("fields[score]",v);[0,1,2].forEach(k=>d.append("fields[fix"+(k+1)+"]",fx[k]||""));f.querySelector("button").disabled=true;try{await fetch("https://app.kit.com/forms/10303714/subscriptions",{method:"POST",body:d,mode:"no-cors"})}catch(_){}f.querySelector(".rl-optin-msg").hidden=false;window.trk&&trk("email_optin",{score:v})});
- $("redo").onclick=()=>{a=[];i=0;render()};
+  '<div id="rl-optin" class="rl-optin"><label>Want this in your inbox?</label><p>I\'ll send your score and your top 3 fixes, plus a few short notes on knocking them out. Unsubscribe anytime.</p><div id="rl-optin-slot"><p class="small">Loading…</p></div></div>'+'<div class="share"><button class="ghost" id="share">Copy my score</button><span class="small" id="shmsg">Know an owner who\'d score higher? Send it to them.</span></div><p style="margin-top:14px">'+(miss.length>3?'<b>Your first 3 fixes are above, free.</b> The $19 guide covers the other '+(miss.length-3)+' gap'+(miss.length-3>1?'s':'')+' too, plus a week-by-week plan with the texts and posts already written.':(miss.length?'<b>Those are your only gaps.</b> The $19 guide walks you through each one, then gives you a 20-minute weekly routine to stay ahead.':'<b>You\'re in great shape.</b> The $19 guide is the 20-minute weekly routine that keeps you there.'))+'</p><div class="row"><button class="ghost" id="redo">↺ Retake</button><a class="btn buy2" href="#kit">Get the full plan · $19</a></div>';
+ rlMount(v,top.map(o=>o.q.fix[0]));
+ $("redo").onclick=()=>{rlPark();a=[];i=0;render()};
  $("share").onclick=async()=>{const t="I scored "+v+"/100 on a free 2-minute check of how easy my business is to find on Google ("+b[2]+"). Try yours:"+(SHARE_URL?" "+SHARE_URL:"");try{await navigator.clipboard.writeText(t);$("shmsg").textContent="Copied. Paste it in a text or group chat."}catch(e){$("shmsg").textContent=t}};
  const b2=$("quiz").querySelector(".buy2");if(CHECKOUT_URL)b2.href=CHECKOUT_URL;
 }
@@ -324,4 +345,5 @@ function calc(){const cv=Math.max(0,+$("cv").value||0),cr=Math.min(10,Math.max(0
 calc();render();
 }
 </script>
+<div id="rl-kit-holder" style="display:none"><script async data-uid="356007daf1" src="https://ranked-local.kit.com/356007daf1/index.js"></script></div>
 </body></html>
