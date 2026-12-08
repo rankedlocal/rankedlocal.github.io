@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Local Visibility Score | Ranked Local</title><meta name="description" content="Answer 10 yes-or-no questions and get a score out of 100 for how easy your business is to find on Google, plus your top three fixes. Free, no email."><link rel="canonical" href="https://rankedlocal.github.io/score/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE bold, confident local-business landing page
+   IDEA a climbing bar chart: every yes lights a bar, rank up like a game
+   PICTURE ten rising bars that light cobalt as you answer, top bar in signal yellow
+   COLOUR carbon #17191D and bone #F2ECE1 fields, vermilion #F0543F actions, cobalt #465CEB bars, signal yellow #E2E84A highlights
+   TYPE Bebas Neue display + Inter text
+   LAYOUT laptop: title band, then quiz card left and gauge right; phone: title, gauge, question */
+:root{color-scheme:light dark;--bg:light-dark(#F2ECE1,#111316);--ink:light-dark(#17191D,#F2ECE1);--mute:light-dark(#5E5A54,#B3ACA0);--deep:#17191D;--teal:#465CEB;--cyan:#F0543F;--ice:light-dark(#E9E1D3,#1E2126);--line:light-dark(#D9CFBF,#33363C);--card:light-dark(#FBF8F2,#1B1E22);--sand:#E2E84A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,sans-serif;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font:400 clamp(48px,7.5vw,92px)/.92 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;text-wrap:balance}
+h2{font:400 clamp(38px,5vw,60px)/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;text-wrap:balance;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.hero{background:#17191D;color:#F2ECE1;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.logo{font-family:Inter;font-weight:800;letter-spacing:.02em}
+.logo b{color:var(--cyan)}
+.nav a{font-weight:600;text-decoration:none;border:1px solid #ffffff55;padding:8px 14px;border-radius:999px}
+.lead{font-size:18px;color:#D9D2C5;max-width:620px;margin-top:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:clamp(24px,3vw,40px);position:relative;z-index:2;align-items:stretch}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px #00000040;display:flex;flex-direction:column}
+.prog{display:flex;gap:5px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--cyan)}
+.qn{color:var(--mute);font-size:14px;font-weight:600;margin-bottom:6px}
+.qt{font-family:Inter;font-size:clamp(21px,2.4vw,26px);font-weight:700;line-height:1.25;margin-bottom:8px}
+.qh{color:var(--mute);font-size:15px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{font:600 16px Inter;text-align:left;padding:14px 16px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--cyan);background:var(--ice)}
+.opt:focus-visible,.btn:focus-visible,.ghost:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.opt.sel{border-color:var(--teal);background:var(--ice)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+.ghost{background:none;border:0;color:var(--mute);font:600 15px Inter;cursor:pointer;padding:10px 4px;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cyan);color:#FFF7EE;font:800 17px Inter;padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;min-height:50px}
+.btn:hover{filter:brightness(1.07)}
+.btn.dark{background:var(--deep);color:#fff}
+.gauge{background:var(--card);border-radius:18px;padding:22px;align-self:start;position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 40px #00000040;color:var(--ink)}
+.meter{width:100%;max-width:340px}.bars{display:flex;align-items:flex-end;gap:7px;height:200px;border-bottom:2px solid var(--line)}.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--line);transition:background .4s ease,transform .4s ease;transform-origin:bottom}.bars i.on{background:var(--teal)}.bars i.top{background:var(--sand)}.mnum{display:flex;align-items:baseline;gap:10px;margin-top:12px}.mnum b{font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--ink)}.mnum span{color:var(--mute);font-weight:600}
+.glabel{margin-top:14px;text-align:center;font-weight:600;color:var(--mute);font-size:15px;max-width:280px}
+@media (prefers-reduced-motion:reduce){}
+.res h3{margin:16px 0 8px}
+.verdict{font-family:Inter;font-size:24px;font-weight:800;margin-bottom:6px}
+.fix{border-left:4px solid var(--cyan);background:var(--ice);border-radius:8px;padding:10px 14px;margin:8px 0}
+.fix b{display:block}
+.fix p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.item{border:1px solid var(--line);border-radius:14px;padding:18px}
+.item p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.item .pg{font:700 13px Inter;color:var(--teal);background:var(--ice);border-radius:999px;padding:2px 9px;display:inline-block;margin-bottom:8px}
+.new{color:#7a4b00;background:#fdecc8}
+.badge{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px;}
+.badge span{display:block;font-size:13px;color:#A9A296;font-weight:600}
+.badge b{font:800 clamp(22px,3vw,28px)/1.1 Inter}
+.bs{font:400 58px/1 'Bebas Neue';color:var(--sand);white-space:nowrap}.bs small{font-size:16px;color:#A9A296}
+.share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.share .ghost{color:var(--teal);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px}
+.bonus{background:#17191D;color:#F2ECE1}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.pill{display:inline-block;background:var(--sand);color:#111316;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.blist{padding-left:20px;margin:14px 0}.blist li{margin:8px 0;color:#F2ECE1}
+.chat{background:#111316;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px #00000040}
+.msg{border-radius:14px;padding:10px 14px;font-size:15px;max-width:88%}
+.msg.me{align-self:flex-end;background:var(--cyan);color:#FFF7EE;font-weight:600}
+.msg.ai{background:#2A2D33;color:#F2ECE1}
+.post{background:#F2ECE1;border-radius:12px;overflow:hidden;color:#17191D;align-self:flex-start;width:78%}
+.post .pt{font:800 22px/1.1 Inter;padding:16px 16px 4px}.post .ps{font-size:13px;padding:0 16px 8px;color:#4f666c}.mini{display:flex;align-items:flex-end;gap:5px;height:46px;padding:0 16px 10px}.mini i{flex:1;background:#465CEB;border-radius:3px 3px 0 0}.mini i:last-child{background:#F0543F}
+@media(max-width:760px){.bgrid{grid-template-columns:minmax(0,1fr)}.post{width:100%}}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 36px}
+.why div{border-top:4px solid var(--cyan);padding-top:12px}
+.why b{display:block;font:400 clamp(44px,5vw,60px)/1 'Bebas Neue';color:var(--teal);margin-bottom:8px}
+:root[data-theme=dark] .why b{color:var(--cyan)}
+.why p{color:var(--mute);font-size:15px;margin-top:6px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.sbcard{background:var(--deep);color:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 40px #00000030}
+.sbh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-family:Inter;font-size:20px}
+.sbcard .small{color:#A9A296}
+.sbcard table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sbcard th{font:600 13px Inter;color:#A9A296;text-align:right;padding:6px 4px;border-bottom:1px solid #ffffff30}
+.sbcard td{text-align:right;padding:8px 4px;border-bottom:1px solid #ffffff18;font-size:16px}
+.sbcard th:first-child,.sbcard td:first-child{text-align:left}
+.sbcard tr.hl td{color:var(--sand);font-weight:700}
+.steps{margin:0;padding-left:22px}.steps li{margin:8px 0}
+@media(max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ice{background:var(--ice)}
+.calc{background:var(--card);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.calc label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.calc input{width:100%;font:16px Inter;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.out{margin-top:18px;padding:16px;border-radius:12px;background:var(--deep);color:#fff}
+.out b{font:400 clamp(44px,5vw,58px) 'Bebas Neue';color:var(--sand);white-space:nowrap}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.fit div{border-radius:14px;padding:20px;border:1px solid var(--line)}
+.fit ul{margin:8px 0 0;padding-left:20px}.fit li{margin:6px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font:700 18px Inter;cursor:pointer;min-height:30px}
+details p{margin-top:10px;color:var(--mute)}
+.final{background:var(--deep);color:#fff;text-align:left}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.price{font:400 96px/1 'Bebas Neue';color:var(--sand)}
+.foot{background:#111316;color:#A9A296;font-size:14px;padding:22px max(5vw,16px)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.card .row{margin-top:8px}.gauge{order:-1;flex-direction:row;gap:16px;padding:16px}.fig{max-width:150px;flex:none}.glabel{margin:0;text-align:left}.split,.fit,.final .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}.nav a{display:none}}
+</style></head><body>
+
+<header class="band hero">
+ <div class="wrap">
+  <nav class="nav"><div class="logo">RANKED <b>LOCAL</b></div><a href="#kit">Get the kit · $19 once</a></nav>
+  <h1>When they search, they find you.</h1>
+  <p class="lead">Get found. Get calls. Get back to work. Four levels, three moves each, one scoreboard. $19 once, no monthly fee. First, get your free score and your rank.</p>
+  <div class="stage">
+   <div class="card" id="quiz" aria-live="polite"></div>
+   <div class="gauge">
+    <div class="meter"><div class="bars" id="bars"><i style="height:14%"></i><i style="height:23%"></i><i style="height:33%"></i><i style="height:42%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:71%"></i><i style="height:80%"></i><i style="height:90%"></i><i style="height:99%"></i></div><div class="mnum"><b id="score">0</b><span>out of 100</span></div></div>
+    <div class="glabel" id="glabel">Every yes lights a bar.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="kit">
+ <div class="wrap">
+  <h2>Why $19 is the easy yes</h2>
+  <div class="why">
+   <div><b>10 min</b><h3>Start today</h3><p>Three moves with your phone: check your profile, text three customers, write down your starting numbers.</p></div>
+   <div><b>20 min</b><h3>A week, not a career</h3><p>One level a week, three small moves each. Every move has a time on it, so you know exactly what you're signing up for.</p></div>
+   <div><b>0</b><h3>Blank pages</h3><p>Copy-paste review texts, reply templates, a fill-in description and 30 post prompts. You never wonder what to say.</p></div>
+   <div><b>4</b><h3>Numbers that show it's working</h3><p>A one-page Scoreboard with XP and a streak: reviews, review asks, posts, and calls from Google. One row a week.</p></div>
+  </div>
+  <div class="how">
+   <div class="sbcard" aria-label="Scoreboard example">
+    <div class="sbh"><b>Your Scoreboard</b><span class="small">Example rows</span></div>
+    <table><tr><th>Week</th><th>Reviews</th><th>Asks sent</th><th>Posts</th><th>Calls</th></tr>
+    <tr><td>Start</td><td>14</td><td>–</td><td>–</td><td>9</td></tr>
+    <tr><td>Level 1</td><td>15</td><td>6</td><td>1</td><td>10</td></tr>
+    <tr><td>Level 2</td><td>18</td><td>9</td><td>2</td><td>9</td></tr>
+    <tr><td>Level 3</td><td>21</td><td>11</td><td>3</td><td>13</td></tr>
+    <tr class="hl"><td>Level 4</td><td>23</td><td>12</td><td>3</td><td>14</td></tr></table>
+    <p class="small" style="margin:8px 0 0">Made-up numbers to show how it reads. Yours will be your own.</p>
+   </div>
+   <div>
+    <h3 style="font-size:22px;margin-bottom:10px">What's in the 12-page kit</h3>
+    <ol class="steps">
+     <li><b>Level 0: the 10-minute tutorial.</b> Three moves to make before you close the PDF.</li>
+     <li><b>The Scoreboard and Level Map.</b> XP, a streak, and a cheat sheet on what each trend means.</li>
+     <li><b>Level 1: Get on the Map.</b> Access, category, services and a five-line description formula.</li>
+     <li><b>Level 2: Earn the Stars.</b> Texts, in-person script, replies for good and bad reviews, printable QR cards.</li>
+     <li><b>Level 3: Show the Real You.</b> A 10-shot list you can knock out in one afternoon.</li>
+     <li><b>Level 4: Stay in Rotation.</b> A 3-sentence Google post and 30 social prompts.</li>
+     <li><b>Final check.</b> Re-take the same 10 questions and see your new rank.</li>
+    </ol>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px">
+     <a class="btn buy" href="#">Get the kit for $19</a><span class="small">Instant PDF plus the AI Marketing Partner bonus.</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band bonus">
+ <div class="wrap bgrid">
+  <div>
+   <span class="pill">Free bonus with the kit</span>
+   <h2 style="color:#fff;margin-top:12px">Your AI Marketing Partner</h2>
+   <p style="color:#D9D2C5;font-size:17px">Set up your own Claude or ChatGPT in 15 minutes so it knows your business and runs the kit with you. Includes a self-paced Setup Academy for connecting Google and giving it safe browser access.</p>
+   <ul class="blist">
+    <li><b>"start"</b> and it interviews you, then walks you through each level and writes everything.</li>
+    <li><b>"check-in"</b> and it updates your Scoreboard, XP and streak.</li>
+    <li><b>"make a post about…"</b> and it designs an on-brand graphic for holidays, promos or shoutouts.</li>
+    <li><b>You stay the boss.</b> Nothing posts, sends or spends without your "yes, post it."</li>
+   </ul>
+   <p class="small" style="color:#A9A296">Core setup works on the free plans of Claude and ChatGPT. Connecting Google and browser control depend on your plan.</p>
+  </div>
+  <div class="chat" aria-label="Example conversation">
+   <div class="msg me">holiday post for Veterans Day. thank our veteran customers</div>
+   <div class="msg ai">Here's your post. Caption: "To every veteran who's trusted us with your home: thank you for your service. From all of us at Cedar Ridge Plumbing in Vancouver." Want the Google version too?</div>
+   <div class="post"><div class="pt">Thank you for your service.</div><div class="ps">Cedar Ridge Plumbing · Example</div><div class="mini"><i style="height:20%"></i><i style="height:33%"></i><i style="height:46%"></i><i style="height:59%"></i><i style="height:72%"></i><i style="height:85%"></i><i style="height:98%"></i></div></div>
+   <div class="msg me">yes, post it</div>
+   <p class="small" style="color:#A9A296;margin:6px 0 0">Example with a fictional business.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band ice">
+ <div class="wrap split">
+  <div>
+   <h2>One missed customer costs more than $19</h2>
+   <p>Put your own numbers in. Not industry averages, yours. Rough guesses are fine. Then compare the result to the price of the kit.</p>
+   <p class="small">The starting values are an example (a house cleaner), not a promise. Change them to yours.</p>
+  </div>
+  <div class="calc">
+   <label for="cv">What's one customer worth to you over a year? ($)</label>
+   <input id="cv" type="number" inputmode="decimal" min="0" value="1200">
+   <label for="cr">Out of 10 inquiries, how many become customers?</label>
+   <input id="cr" type="number" inputmode="decimal" min="0" max="10" value="4">
+   <label for="ex">Extra inquiries a month a stronger listing might bring (be conservative)</label>
+   <input id="ex" type="number" inputmode="decimal" min="0" value="3">
+   <div class="out"><div>Estimated customer value per month</div><b id="mo">$1,440</b><div id="yr" class="small" style="color:#D9D2C5">About $17,280 a year</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Is this for you?</h2>
+  <div class="fit">
+   <div><h3>Good fit</h3><ul>
+    <li>You run a local business people find on Google: trades, salons, clinics, shops, restaurants, cleaners, auto, fitness.</li>
+    <li>You'd rather spend 20 minutes a week doing it yourself than pay an agency every month.</li>
+    <li>You have a Google Business Profile, or you're ready to set one up.</li></ul></div>
+   <div><h3>Not a fit</h3><ul>
+    <li>You sell only online with no local customers.</li>
+    <li>You want someone to do it all for you, every month.</li>
+    <li>You want a shortcut like buying reviews. This kit follows Google's rules on purpose.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ice">
+ <div class="wrap" style="max-width:820px">
+  <h2>Questions</h2>
+  <details><summary>Is the quiz really free?</summary><p>Yes. No email, no signup. Your answers stay in your browser.</p></details>
+  <details><summary>What format is the kit?</summary><p>A 12-page PDF. Read it on your phone, or print the Scoreboard and review cards.</p></details>
+  <details><summary>How long does it take?</summary><p>10 minutes to start, then about 20 minutes a week for four weeks. After that, the same 20 minutes keeps it going.</p></details>
+  <details><summary>Will this guarantee I rank first on Google?</summary><p>No, and anyone who promises that is guessing. Google decides rankings based on many things, including your distance from the searcher. What this kit does is fix the parts you control: a complete profile, steady reviews, real photos and regular activity.</p></details>
+  <details><summary>Do I need any software?</summary><p>No. Your phone, your Google Business Profile login, and a free QR code generator for the review cards.</p></details>
+  <details><summary>Do I need a paid AI plan for the AI Partner bonus?</summary><p>No. The core setup works on the free plans of Claude and ChatGPT, within their usage limits. Extras like connecting your Google account or letting the AI use your browser depend on your plan, and the Setup Academy shows you how to turn them on safely.</p></details>
+  <details><summary>Can I use it for more than one business?</summary><p>It's licensed for your own business. If you manage several, reach out and we'll work something out.</p></details>
+ </div>
+</section>
+
+<section class="band final">
+ <div class="wrap">
+  <div>
+   <h2 style="color:#fff">Four levels. Three moves each. Start tonight.</h2>
+   <p style="color:#D9D2C5;font-size:17px">A simple weekly plan, every script written for you, a Scoreboard that shows what's changing, and an AI partner that does the writing. One payment, yours to keep.</p>
+  </div>
+  <div><div class="price">$19</div><p class="small" style="color:#A9A296;margin:6px 0 14px">One-time. Instant download.</p><a class="btn buy" href="#">Get the kit</a></div>
+ </div>
+</section>
+<footer class="foot"><div class="wrap"><span>© 2026 Ranked Local</span><span>Not affiliated with or endorsed by Google.</span></div></footer>
+
+<script>
+{
+const CHECKOUT_URL = "https://rankedlocal.gumroad.com/l/visibility-fix-kit";
+const SHARE_URL = "https://rankedlocal.github.io/score/";
+const Q=[
+ {s:"Profile",q:"Is your Google Business Profile claimed and verified, and can you log in to it today?",h:"Not 'my old web guy set it up.' You, logged in.",fix:["Claim or recover your profile","Search your business on Google while signed in and choose 'Own this business?', or start at business.google.com. If someone else controls it, request access from there."]},
+ {s:"Profile",q:"Is your primary category the most specific one that fits, with your main services listed?",h:"'Kitchen remodeler' beats 'Contractor.'",fix:["Tighten your category","Pick the most specific primary category, then list each main service with a one-sentence description. Category is one of the biggest factors in which searches you appear for."]},
+ {s:"Profile",q:"Do your name, address and phone match exactly on Google, your website and Facebook?",h:"Same spelling, same suite number, same phone.",fix:["Make your listings match","Pick one exact version of your name, address and phone, then update Google, your website, Facebook, Yelp, Bing Places and Apple Business Connect to match it."]},
+ {s:"Reviews",q:"Did you get at least one new Google review in the last 30 days?",h:"Recent reviews matter to the people reading them.",fix:["Ask five customers today","Text five recent customers a short, personal note with your review link. Copy the link from your profile's 'Ask for reviews' option. Ask everyone the same way and don't offer anything in return."]},
+ {s:"Reviews",q:"Do you have a set way you ask every customer for a review?",h:"A script, a text template, a card at the counter.",fix:["Make asking automatic","Save a review-request text in your phone and send it the same day every job wraps up. A printed QR card at the counter or on invoices covers the rest."]},
+ {s:"Reviews",q:"Have you replied to every review from the last 90 days, good and bad?",h:"Future customers read your replies.",fix:["Reply to every review","Keep it short and specific. Thank happy customers by name. For bad reviews, wait an hour, don't argue in public, and invite them to call you directly."]},
+ {s:"Activity",q:"Have you added new, real photos to your profile in the last 30 days?",h:"Your work, your team, your place. Not stock.",fix:["Shoot 10 photos this week","Take daylight phone photos of your team, your work up close, a before and after, and your sign or vehicle. Add 2 to 4 to your profile every month."]},
+ {s:"Activity",q:"Have you published a post on your Google Business Profile in the last 14 days?",h:"Updates, offers or events right on your profile.",fix:["Post once a week on Google","A real photo and three sentences: what you did, where, and how to reach you. Five minutes, once a week."]},
+ {s:"Activity",q:"Have you posted on your main social account in the last 7 days?",h:"Facebook, Instagram, wherever your customers are.",fix:["Plan next week's posts now","Pick three: a recent job, a customer question you answered, and a photo of your team. Write them all at once on Sunday."]},
+ {s:"Website",q:"On a phone, does your website say what you do and where in the first screen, with tap-to-call?",h:"Open it on your phone right now and check.",fix:["Fix your first screen","Your homepage headline should say what you do and the area you serve. Make your phone number a tap-to-call link and put a quote or booking button right below it."]}
+];
+const bands=[[0,40,"Invisible","People searching for what you do are likely landing on someone else first. Start with your profile basics."],[41,69,"On the Map","You show up, but your listing may lose the side-by-side comparison. Reviews and photos are your next move."],[70,89,"Local Contender","The foundation is there. Staying active each week is your edge now."],[90,100,"Neighborhood Favorite","Protect it with a weekly rhythm and keep an eye on your top competitor."]];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let a=[],i=0;
+try{const s=JSON.parse(localStorage.getItem("lvs")||"null");if(s&&Array.isArray(s.a)){a=s.a;i=Math.min(s.i||0,Q.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem("lvs",JSON.stringify({a,i}))}catch(e){}};
+const score=()=>a.filter(x=>x===1).length*10;
+const setGauge=v=>{const n=v/10;document.querySelectorAll("#bars i").forEach((b,k)=>{b.className=k<n?(k===n-1?"on top":"on"):""});$("score").textContent=v};
+const buyHref=()=>CHECKOUT_URL||"#kit";
+document.querySelectorAll(".buy").forEach(b=>{b.href=CHECKOUT_URL||"#";if(!CHECKOUT_URL)b.addEventListener("click",e=>{e.preventDefault();b.textContent="Checkout opens soon";})});
+function render(){
+ const box=$("quiz");setGauge(score());save();
+ if(i>=Q.length){results();return}
+ const q=Q[i];
+ box.innerHTML='<div class="prog">'+Q.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>'+
+  '<div class="qn">Question '+(i+1)+' of '+Q.length+' · '+q.s+'</div><div class="qt">'+q.q+'</div><div class="qh">'+q.h+'</div>'+
+  '<div class="opts">'+[["Yes",1],["No",0],["Not sure",2]].map(o=>'<button class="opt'+(a[i]===o[1]?' sel':'')+'" data-v="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
+  '<div class="row"><button class="ghost" id="back"'+(i?'':' style="visibility:hidden"')+'>← Back</button><span class="small">"Not sure" counts as no. Worth checking.</span></div>';
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{a[i]=+b.dataset.v;i++;render()});
+ $("back").onclick=()=>{i=Math.max(0,i-1);render()};
+ $("glabel").textContent=i?"Score so far. Keep climbing.":"Every yes lights a bar.";
+}
+function results(){
+ const v=score(),b=bands.find(x=>v>=x[0]&&v<=x[1]);
+ const miss=Q.map((q,k)=>({q,k})).filter(o=>a[o.k]!==1);
+ const by={};miss.forEach(o=>by[o.q.s]=(by[o.q.s]||0)+1);
+ const weakest=Object.keys(by).sort((x,y)=>by[y]-by[x])[0];
+ const top=miss.slice(0,3);
+ $("glabel").textContent=b[2];
+ const nextB=bands.find(x=>x[0]>v);
+ $("quiz").innerHTML='<div class="badge"><div><span>Your rank</span><b>'+b[2]+'</b></div><div class="bs">'+v+'<small>/100</small></div></div>'+
+  (nextB?'<p class="small" style="margin:8px 0 0">'+(nextB[0]-v<=10?'One more yes':'About '+Math.ceil((nextB[0]-v)/10)+' more yes answers')+' gets you to <b>'+nextB[2]+'</b>.</p>':'')+
+  '<p style="margin-top:10px">'+b[3]+'</p>'+
+  (top.length?'<h3>Your first '+(top.length===1?'fix':top.length+' fixes')+', free</h3>'+top.map(o=>'<div class="fix"><b>'+o.q.fix[0]+'</b><p>'+o.q.fix[1]+'</p></div>').join('')+
+  (miss.length>3?'<p class="small">'+(miss.length-3)+' more gap'+(miss.length-3>1?'s':'')+' found. Weakest area: '+esc(weakest)+'.</p>':''):'<p>You answered yes to everything. Keep the weekly rhythm going.</p>')+
+  '<div class="share"><button class="ghost" id="share">Copy my score</button><span class="small" id="shmsg">Know an owner who\'d score higher? Send it to them.</span></div><p style="margin-top:14px"><b>Want the step-by-step plan to raise it?</b> The kit turns this into four levels of three small moves, with XP and a Scoreboard so you can watch your score climb.</p><div class="row"><button class="ghost" id="redo">↺ Retake</button><a class="btn buy2" href="#kit">Start Level 1 · $19</a></div>';
+ $("redo").onclick=()=>{a=[];i=0;render()};
+ $("share").onclick=async()=>{const t="I scored "+v+"/100 on the Local Visibility Score. Rank: "+b[2]+". How easy is your business to find?"+(SHARE_URL?" "+SHARE_URL:"");try{await navigator.clipboard.writeText(t);$("shmsg").textContent="Copied. Paste it in a text or group chat."}catch(e){$("shmsg").textContent=t}};
+ const b2=$("quiz").querySelector(".buy2");if(CHECKOUT_URL)b2.href=CHECKOUT_URL;
+}
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function calc(){const cv=Math.max(0,+$("cv").value||0),cr=Math.min(10,Math.max(0,+$("cr").value||0)),ex=Math.max(0,+$("ex").value||0);const m=ex*(cr/10)*cv;$("mo").textContent=fmt(m);$("yr").textContent="About "+fmt(m*12)+" a year";}
+["cv","cr","ex"].forEach(id=>$(id).addEventListener("input",calc));
+calc();render();
+}
+</script>
+</body></html>
