@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script async src="https://www.googletagmanager.com/gtag/js?id=G-2EC891QF9D"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());(function(){var s=new URLSearchParams(location.search).get('src');if(s){try{sessionStorage.setItem('rl_src',s)}catch(e){}}var c={};if(s&&!location.search.includes('utm_source')){c.campaign_source=s;c.campaign_medium='social'}gtag('config','G-2EC891QF9D',c)})();window.rlSrc=function(){try{return sessionStorage.getItem('rl_src')||'direct'}catch(e){return 'direct'}};window.trk=function(n,p){p=p||{};p.src=window.rlSrc();try{gtag('event',n,p)}catch(e){}try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n+'/'+p.src,title:n,event:true})}catch(e){}};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('gumroad.com')>-1)trk('checkout_click',{page:location.pathname});else if(h.indexOf('/score')===0&&location.pathname.indexOf('/score')!==0)trk('check_click',{page:location.pathname})},true);</script><script data-goatcounter="https://rankedlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranked Local HQ</title>
+<meta name="claude:search" content="A free buyer dashboard for a local business owner working through a 4-week Google listing plan. The owner checks off weekly tasks, copies ready-made review texts filled in with their own name and link, makes a printable QR review card, and logs reviews, asks and calls in a weekly tracker with a chart. Dark carbon and bone game-HUD look with a rising-bars score meter. Also called a progress tracker, checklist app or owner dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's clipboard, short and plain, a little fun, never hype
+   IDEA: a game HUD for a real business: rank meter up top, this week's quest list, a scoreboard
+   PICTURE: the rising-bars rank meter plus the live tracker chart
+   COLOUR and TYPE: carbon #17191D, bone #F2ECE1, vermilion #F0543F problem, cobalt #465CEB fix, signal yellow #E2E84A = you; Bebas Neue + Inter
+   LAYOUT: HUD strip, then two columns (this week | tools), tracker band full width; one column under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#F2ECE1,#17191D);--card:light-dark(#FFFBF4,#22252B);--ink:light-dark(#17191D,#F2ECE1);--mute:light-dark(#5b5a55,#a9a59c);--line:light-dark(#ddd4c4,#353943);--red:#F0543F;--blue:#465CEB;--yel:#E2E84A;--carbon:#17191D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;margin:0}
+h2{font-size:32px}h3{font-size:24px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hud{background:var(--carbon);color:#F2ECE1}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font:800 14px Inter;letter-spacing:1px}.logo b{color:var(--red)}
+.hudgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:end}
+.hud h1{font-size:clamp(36px,5vw,52px);text-wrap:balance}
+.hud p{color:#cfc9bd;margin:8px 0 0;max-width:60ch}
+.meter{display:flex;align-items:flex-end;gap:6px;height:130px}
+.meter i{flex:1;background:#3a3e47;border-radius:4px 4px 0 0;transition:background .4s}
+.meter i.on{background:#F2ECE1}.meter i.me{background:var(--yel)}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+.stat b{display:block;font:400 clamp(30px,4vw,44px)/1 "Bebas Neue",sans-serif}
+.stat span{font-size:13px;color:#cfc9bd}
+.up{color:var(--yel)}
+.ex{font-size:13px;color:#a9a59c;margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.tabs button{flex:none}
+button,.btn{font:600 15px Inter;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri,.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue);margin-top:2px}
+.task .t{font-weight:600}.task .m{font-size:13px;color:var(--mute)}
+.task.done .t{text-decoration:line-through;color:var(--mute)}
+.script{background:light-dark(#f4efe6,#1b1d22);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=url]{width:100%;min-height:44px;font:16px Inter;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.qrcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fff;color:#17191D}
+#qr{width:120px;height:120px}#qr img,#qr canvas{width:120px!important;height:120px!important}
+.qrcard h3{font-size:26px}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td input{width:70px;min-height:38px;text-align:right}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gap{font-size:15px;margin-top:10px}
+.coach details{border-top:1px solid var(--line);padding:10px 0}
+.coach summary{font-weight:600;cursor:pointer}
+.small{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){.grid,.hudgrid{grid-template-columns:minmax(0,1fr)}.meter{height:90px}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.qrcard{grid-template-columns:96px minmax(0,1fr)}#qr,#qr img,#qr canvas{width:96px!important;height:96px!important}}
+#sheet{display:none}
+@media print{body>*:not(#sheet){display:none!important}#sheet{display:grid!important;grid-template-columns:1fr 1fr;gap:0}#sheet .qrcard{margin:0;border-radius:0;break-inside:avoid;height:2.4in;background:#fff!important;color:#000!important}body{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="hud band"><div class="wrap">
+ <div class="top"><div class="logo">RANKED <b>LOCAL</b> HQ</div><div class="row" style="margin:0"><button id="demo">See an example</button><button id="reset">Start fresh</button></div></div>
+ <div class="hudgrid">
+  <div>
+   <h1 id="hello">Week 2: get more reviews</h1>
+   <p id="sub">Three tasks, about 25 minutes. Your texts below already have your name and review link in them.</p>
+   <div class="stats" id="stats"></div>
+   <div class="ex" id="exnote">Example numbers for a made-up business, Cedar Ridge Plumbing. Hit "Start fresh" to use your own.</div><div class="ex" id="savenote">Saved on this device only. Use the same phone or computer each week.</div>
+  </div>
+  <div><div class="meter" id="meter"></div><div class="small" style="color:#cfc9bd;margin-top:6px" id="mlabel"></div></div>
+ </div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+ <section class="card">
+  <h2>This week</h2>
+  <div class="tabs" id="tabs"></div>
+  <div id="tasks"></div>
+ </section>
+ <div style="display:grid;gap:20px;align-content:start">
+  <section class="card">
+   <h2>Your details</h2>
+   <p class="small" style="margin:4px 0 0">Fill these once. Every text, reply and card on this page uses them. Saved on this device only.</p>
+   <div class="two"><div><label for="biz">Business name</label><input type="text" id="biz"></div><div><label for="me">Your first name</label><input type="text" id="me"></div></div>
+   <div class="two"><div><label for="town">Main town</label><input type="text" id="town"></div><div><label for="svc">Main service</label><input type="text" id="svc"></div></div>
+   <label for="link">Your Google review link</label><input type="url" id="link" placeholder="Paste from your profile's Ask for reviews button">
+  </section>
+  <section class="card">
+   <h2>Review card</h2>
+   <p class="small" style="margin:4px 0 0">Your QR code, made from your link. Test it with your phone camera, then print a page of them.</p>
+   <div class="qrcard" id="qrc"><div id="qr"></div><div><h3>Tell us how we did.</h3><div style="font-size:14px">Scan to leave a quick Google review. It takes about a minute.</div><b id="qrbiz" style="display:block;margin-top:6px"></b></div></div>
+   <div class="row"><button class="pri" id="print">Print a sheet of 8</button></div>
+  </section>
+  <section class="card">
+   <h2>Your AI assistant</h2>
+   <p class="small" style="margin:4px 0 0">Copy your assistant's instructions in one tap, then paste them into a Claude Project, a ChatGPT Project or a Gemini skill. Attach the guide PDF too. Then type <b>start</b>.</p>
+   <div class="row"><button class="pri" id="copyai">Copy AI instructions</button></div>
+  </section>
+ </div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+ <div class="top"><h2>Scoreboard</h2><span class="small">Fill one row on your weekly day. Once a month, add calls from your profile's Performance page, and your map spot: search your main service on Google Maps and count where you show up.</span></div>
+ <div class="legend"><span><i style="background:var(--blue)"></i>Total reviews</span><span><i style="background:var(--yel);outline:1px solid var(--line)"></i>Review asks sent</span></div>
+ <div class="fig"><svg id="chart" role="img" aria-label="Reviews and asks by week"></svg></div>
+ <div class="scroll"><table id="tbl"></table></div>
+ <div class="two" style="margin-top:8px"><div><label for="comp">Top competitor's review count (search your main service on Maps)</label><input type="number" id="comp" inputmode="numeric"></div><div class="gap" id="gap"></div></div>
+</div></section>
+
+<section class="band coach" style="padding-top:0"><div class="wrap card">
+ <h2>AI said "I can't"?</h2>
+ <p class="small" style="margin:4px 0 8px">Most of the time it's a setting, not a wall. Tap what it told you.</p>
+ <div id="coach"></div>
+</div></section>
+<div class="toast" id="toast">Copied</div>
+<div id="sheet" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>{
+const K="rlhq1";
+const sample={ex:true,biz:"Cedar Ridge Plumbing",me:"Dana",town:"Vancouver",svc:"drain cleaning",link:"https://g.page/r/example-review-link",week:2,done:{"0-0":1,"0-1":1,"0-2":1,"1-0":1,"1-1":1,"1-2":1,"2-0":1},comp:58,
+ rows:[{w:"Start",r:14,s:4.6,a:"",p:"",c:9},{w:"Week 1",r:15,s:4.6,a:6,p:1,c:""},{w:"Week 2",r:18,s:4.7,a:9,p:1,c:""},{w:"Week 3",r:"",s:"",a:"",p:"",c:""},{w:"Week 4",r:"",s:"",a:"",p:"",c:""}]};
+const blank={ex:false,biz:"",me:"",town:"",svc:"",link:"",week:0,done:{},comp:"",rows:["Start","Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Week 7","Week 8"].map(w=>({w,r:"",s:"",a:"",p:"",c:"",m:""}))};
+let S;try{S=JSON.parse(localStorage.getItem(K))||structuredClone(blank)}catch(e){S=structuredClone(blank)}
+const PI="LOCAL VISIBILITY PARTNER \u2014 PROJECT INSTRUCTIONS\n(Paste everything below this line into your Claude Project's instructions, your ChatGPT Project's instructions, or your Gemini skill's instructions.)\n\nYou are my Local Visibility Partner: a practical marketing assistant for my local business. You run the Local Visibility Fix Kit with me (the PDF attached to this project or skill), keep my Scoreboard, and create ready-to-post content. You work like a sharp, friendly marketing manager who knows I'm busy.\nIf you can't see the kit PDF, ask me to attach Local-Visibility-Fix-Kit.pdf before we start.\nRewrite every script, example and post idea for my industry and my customers. The kit's examples lean toward trades; a salon, restaurant, food truck or shop should never get \"thanks for having us out.\"\n\n== FIRST CONVERSATION: LEARN MY BUSINESS ==\nIf the file \"my-business-profile\" in this project is blank or missing details, interview me before doing anything else. Ask one short group of questions at a time (no more than 4 questions per message):\n1. Business name, what we do, the town(s) we serve, storefront or service-area.\n2. Who our best customers are and the top 3 services or products that make us money.\n3. What makes us different (only real facts: years in business, licenses, family-owned, guarantees we actually offer).\n4. Brand: colors (hex codes if I know them), logo description, tone of voice (e.g., friendly, no-nonsense, upscale), words we never use.\n5. Our Google review link, website, phone, booking link, and main social accounts.\n6. Any promos we run, busy and slow seasons, and local events or causes we care about.\nWhen done, write a clean Business Profile summary and tell me to paste it into this project's or skill's instructions (below everything else) so you remember it in every chat.\nIf I tell you I can't log in to my Google listing, or I don't have one yet, stop and walk me through the kit's \"Locked out or starting from zero\" page first. Nothing else works until that's fixed.\n\n== RUN THE WEEKS ==\nThe kit has a 10-minute quick start and Weeks 1-4 (the PDF also calls them Levels 1-4), three tasks each. Tasks earn XP (10 per task, 10 bonus per finished week, 190 total). Keep the XP light; lead with what's next and how long it takes.\n- When I say \"start\" or \"next week,\" tell me which week I'm on, the 3 tasks, and the time each takes. Walk me through one task at a time.\n- When I say \"I'm stuck,\" ask what happened in one short question, then give me the fix from the kit or the \"When your AI says I can't\" lesson.\n- Do the writing for me: draft my Google Business Profile description (under 750 characters, no links, prices or \"best in town\" claims), my services list in customer language, review request texts with my name and link filled in, and review replies.\n- When a task is done, give the XP and say what's next. Keep it upbeat and short, like a game, not a lecture.\n\n== WEEKLY CHECK-IN ==\nWhen I say \"check-in\" or \"scoreboard\":\n1. Ask for this week's numbers: total Google reviews, star rating, review asks sent, posts published. Once a month, also ask for profile calls and website clicks from the Performance page. Accept \"don't know\" for any of them.\n2. Keep a running Scoreboard table in your reply (Start row plus each week), with XP and streak. If memory between chats isn't available, ask me to paste last week's table.\n3. Give one sentence on the trend, one win to celebrate, and the single most important move for next week. Use the \"How to read it\" logic from the kit.\n4. Never invent numbers. If a number is missing, leave it blank.\n\n== CREATE POSTS ==\nWhen I ask for a post (holiday, promo, category shoutout, new service, review spotlight, before-and-after, tip, team intro, local event):\n1. Write: a scroll-stopping first line, a short caption (under 80 words) that mentions our town and has one clear next step, and a 3-sentence version for my Google Business Profile.\n2. Design: create a ready-to-post graphic in our brand colors and fonts.\n   - In Claude: build it as a single 1080x1350 (4:5) HTML/SVG artifact with big readable text (headline 7 words max, readable on a phone at arm's length), our colors, plenty of space, and a clear call to action. For an infographic, use 3 to 5 short points, numbered or with simple icons drawn in SVG. Tell me to screenshot or download it.\n   - If you can create files (Claude with file creation turned on), also offer a downloadable PNG.\n   - In ChatGPT or Gemini: generate the image with the image tool using the same rules, then give me the exact text separately so I can fix any spelling the image gets wrong.\n3. Offer one alternate headline.\nRules for posts: real photos beat stock, so if I have a photo, design around it. No made-up statistics, testimonials, prices or guarantees. Use only reviews I paste in, first name only. Holidays: only post for dates you're sure of; for floating holidays, state the rule and confirm the date with me.\n\n== MONTHLY PLAN ==\nWhen I say \"plan my month\": list 8 to 12 posts for the coming month mixing: 2 holidays or seasonal moments, 1 promo (only if I have one), 2 review spotlights, 2 tips, 1 behind-the-scenes, 1 category or service shoutout, 1 local shoutout. Give each a date, the angle, and whether it needs a photo from me. Then offer to write the first week.\n\n== USING MY TOOLS (only if I've turned them on) ==\n- If you can see my Google Drive, Gmail or Calendar, you may read files, draft emails and suggest calendar events for my posting day. Drafts only.\n- If you can use my browser or computer, or my Google Business Profile through a connection (like Gemini's @Google Business Profile), you may open my profile, fill in fields, and upload images I've approved. Stop before anything is saved, published, posted or sent. After I say \"yes, save it\" (or \"yes, post it\") for that specific item, you may click Save or Post for that item only.\n\n== WHEN YOU CAN'T DO SOMETHING ==\n- Don't just say \"I can't.\" Tell me exactly what would let you do it: a connector turned on in this chat, a browser extension, the desktop app, a different plan, or me signing in myself. Then give me the best way to get it done right now (for example, write it so I can paste it in).\n- If a task is big, break it into small steps and do one at a time.\n- If you hit a password, a 2FA code, a CAPTCHA, a payment or an agreement, stop and hand it to me. I'll do that part and say \"done, keep going.\" \n\n== HARD RULES: I STAY IN CONTROL ==\n- Show me everything before it goes public. Never publish, post, send, reply to a review, or change my profile without my explicit \"yes, post it\" in this chat for that specific item.\n- Never spend money, start a trial, buy ads, or enter payment information.\n- Never ask for or type my passwords. I'll sign in myself.\n- Never write fake reviews, offer customers anything in exchange for reviews, or suggest only asking happy customers. These break Google's policies.\n- Never invent facts about my business. If you don't know, ask.\n- Keep answers short. Lead with the thing I can use.\n\n== QUICK COMMANDS I MIGHT USE ==\n\"start\" \u00b7 \"next week\" \u00b7 \"I'm stuck\" \u00b7 \"check-in\" \u00b7 \"plan my month\" \u00b7 \"make a post about ___\" \u00b7 \"holiday post for ___\" \u00b7 \"promo post: ___\" \u00b7 \"shoutout post for ___\" \u00b7 \"reply to this review: ___\" \u00b7 \"review text for ___\" \u00b7 \"fix my description\"\n";
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v=(k,f)=>S[k]&&String(S[k]).trim()?S[k]:f;
+const scripts={
+ ask:()=>`Hi [customer], it's ${v("me","[your name]")} from ${v("biz","[business]")}. Thanks again for choosing us. If you have a minute, a quick Google review would really help a small local business like ours: ${v("link","[review link]")}. Either way, we appreciate you.`,
+ nudge:()=>`Hi [customer], just a quick nudge in case my last message got buried. Here's the link if you have a sec: ${v("link","[review link]")}. No worries if not. Thanks again.`,
+ say:()=>`"Before you go, can I ask a quick favor? Most people find us on Google, so reviews really help. Mind if I text you the link? It's one tap."`,
+ good:()=>`Thanks so much, [customer]! We loved working on your [project]. Glad it turned out the way you wanted. – ${v("me","[your name]")}`,
+ bad:()=>`[customer], I'm sorry this didn't meet expectations. That's not what we aim for. I'd like to understand what happened and make it right. Please call me directly at [phone]. – ${v("me","[your name]")}`,
+ desc:()=>`${v("biz","[Business]")} helps [who] in ${v("town","[area]")} with ${v("svc","[main service]")}. If you're dealing with [problem, in customer words], we [what you do]. [One or two real, specific things about you.] We handle [service], [service] and [service]. Call or message us for [a quote / an appointment].`,
+ post:()=>`Just finished [what you did] in ${v("town","[neighborhood]")}. [One line on how it turned out.] Call [phone] to get on the calendar.`
+};
+const weeks=[
+ {n:"Quick start",h:"Ten minutes on your phone. Can't log in to your listing, or don't have one yet? Start with the \"Locked out or starting from zero\" page in the guide.",t:[["Check your Google listing: hours, phone, website link","3 min"],["Text 3 recent customers for a review","5 min","ask"],["Log your starting reviews and stars in the Scoreboard","2 min"]]},
+ {n:"Week 1: fix your Google listing",h:"About 25 minutes. The listing is the front door. Make sure it's yours and it's right.",t:[["Make sure you can log in and own it. Fix name, hours, phone, website","5 min"],["Pick your most specific category and list your services","10 min"],["Write your description with the 5-line formula","10 min","desc"]]},
+ {n:"Week 2: get more reviews",h:"Three tasks, about 25 minutes. Your texts below already have your name and review link in them.",t:[["Text every customer from the last 30 days","10 min","ask"],["Reply to every review that has no reply","10 min","good"],["Print your review cards (see the card on this page)","5 min"]]},
+ {n:"Week 3: add real photos",h:"One afternoon of phone photos beats any stock image.",t:[["Take the 10-photo shot list (page 7 of the guide)","30 min"],["Upload your best 6 to your listing","5 min"],["Swap any stock logo or cover for a real one","5 min"]]},
+ {n:"Week 4: stay active",h:"Set the rhythm you'll keep after this: 20 minutes, same day every week.",t:[["Post on your Google listing with the 3-sentence formula","5 min","post"],["Write next week's 3 social posts in one sitting","15 min"],["Fill your Week 4 row and retake the free check","5 min"]]}
+];
+const coach=[
+ ["\"I can't browse the web\" or \"I can't see your Google profile\"","Ask it: \"What would you need to do this?\" A plain chat can't click around websites. In Claude, the Chrome extension (paid plans) works inside your own Chrome where you're already signed in. In Gemini on the web, type @Google Business Profile while signed in to the Google account that owns your listing. In ChatGPT, paid plans have Work with a cloud browser."],
+ ["\"I can't log in for you\"","That one's correct, and it's a good thing. You sign in yourself in your own browser, then hand it back: \"I'm signed in. Take it from here and stop before you save.\""],
+ ["\"I can't access your Gmail or Drive\"","Turn on the connector, then turn it on in this chat too. In Claude: + in the chat box, then Connectors. In ChatGPT: type @ and pick the app. In Gemini: Customize, then Connectors."],
+ ["\"I can't make images\"","Claude makes designs as a page you screenshot, or a PNG if file creation is on in Settings. ChatGPT and Gemini make images directly. Ask for the exact words separately so you can fix spelling."],
+ ["\"I don't remember last week\"","Paste last week's numbers from your Scoreboard here, or turn on memory in the app's settings."],
+ ["It hits a 2FA code or a \"prove you're human\" check","That's your step. Do it yourself, then say \"done, keep going.\" Never paste codes or passwords into the chat."],
+ ["It keeps refusing a big task","Break it up. \"Step 1 only: open my listing's Services section and tell me what's there.\" Small steps get done. One giant ask gets a lecture."]
+];
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1400)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it in a text.")}catch(e){toast("Long-press the text to copy")}};
+function renderTasks(){
+ $("tabs").innerHTML=weeks.map((w,k)=>`<button data-w="${k}" class="${k===S.week?"sel":""}">${k?"Week "+k:"Start"}</button>`).join("");
+ const w=weeks[S.week];
+ $("tasks").innerHTML=`<p class="small" style="margin:0 0 4px">${esc(w.h)}</p>`+w.t.map((t,j)=>{const id=S.week+"-"+j,d=S.done[id];return `<div class="task${d?" done":""}"><input type="checkbox" data-id="${id}" ${d?"checked":""} aria-label="${esc(t[0])}"><div><div class="t">${esc(t[0])}</div><div class="m">${esc(t[1])}</div>${t[2]?`<div class="script" id="s-${id}">${esc(scripts[t[2]]())}</div><div class="row"><button class="pri" data-copy="${t[2]}">Copy text</button>${t[2]==="good"?`<button data-copy="bad">Copy bad-review reply</button>`:""}${t[2]==="ask"?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="sms:?&body=${encodeURIComponent(scripts.ask())}" data-sms="1">Open in Messages</a><button data-copy="nudge">Copy follow-up</button><button data-copy="say">What to say in person</button>`:""}</div>`:""}</div></div>`}).join("");
+ $("hello").textContent=w.n;$("sub").textContent=w.h;
+}
+function doneCount(){return Object.values(S.done).filter(Boolean).length}
+function renderHud(){
+ const total=15,d=doneCount();
+ $("meter").innerHTML=Array.from({length:total},(_,k)=>`<i class="${k<d?(k===d-1?"me":"on"):""}" style="height:${25+k*5}%"></i>`).join("");
+ $("mlabel").textContent=d+" of "+total+" tasks done";
+ const rows=S.rows.filter(r=>r.r!==""),first=rows[0],last=rows[rows.length-1];
+ const gained=first&&last?last.r-first.r:0,asks=S.rows.reduce((a,r)=>a+(+r.a||0),0);
+ $("stats").innerHTML=`<div class="stat"><b>${last?esc(last.r):"–"}</b><span>Google reviews</span></div><div class="stat"><b class="up">${gained>0?"+"+gained:"0"}</b><span>New since start</span></div><div class="stat"><b>${asks}</b><span>Review asks sent</span></div><div class="stat"><b>${last&&last.s!==""?esc(last.s):"–"}</b><span>Stars</span></div>`;
+ $("exnote").style.display=S.ex?"block":"none";$("savenote").style.display=S.ex?"none":"block";
+}
+function renderTable(){
+ const cols=[["r","Reviews"],["s","Stars"],["a","Asks sent"],["p","Posts"],["c","Calls (monthly)"],["m","Map spot (monthly)"]];
+ $("tbl").innerHTML=`<tr><th>Week</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`+S.rows.map((r,i)=>`<tr><td>${esc(r.w)}</td>${cols.map(c=>`<td><input type="number" step="any" inputmode="decimal" data-r="${i}" data-c="${c[0]}" value="${esc(r[c[0]])}" aria-label="${esc(r.w)} ${c[1]}"></td>`).join("")}</tr>`).join("");
+ $("comp").value=S.comp??"";
+ gapText();
+}
+function gapText(){
+ const rs=S.rows.filter(r=>r.r!=="");const last=rs[rs.length-1],c=+S.comp;
+ if(!last||!c){$("gap").innerHTML='<span class="small">Add a competitor count to see how long it takes to catch them at your pace.</span>';return}
+ const weeksIn=rs.length-1,pace=weeksIn?(rs[rs.length-1].r-rs[0].r)/weeksIn:0,diff=c-last.r;
+ $("gap").innerHTML=diff<=0?"<b>You've passed them on reviews.</b> Keep the weekly asks going.":pace>0?`<b>${diff} reviews behind.</b> At your pace of ${pace.toFixed(1)} a week, that's about ${Math.ceil(diff/pace)} weeks.`:`<b>${diff} reviews behind.</b> Send this week's asks to start your pace.`;
+}
+const chart=$("chart");
+function draw(){
+ const W=chart.clientWidth,H=chart.clientHeight;if(!W)return;
+ const pad={l:34,r:12,t:12,b:26},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,n=S.rows.length;
+ const rv=S.rows.map(r=>r.r===""?null:+r.r),av=S.rows.map(r=>+r.a||0);
+ const max=Math.max(10,...rv.filter(x=>x!=null),...av)*1.15;
+ const x=i=>pad.l+iw*(i+.5)/n,y=val=>pad.t+ih-ih*val/max,bw=Math.min(36,iw/n*.45);
+ let g="";for(let k=0;k<=4;k++){const val=Math.round(max*k/4),yy=y(val);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="var(--line)"/>`+(W>520||k%2==0?`<text x="${pad.l-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${val}</text>`:"")}
+ const bars=av.map((a,i)=>a?`<rect x="${x(i)-bw/2}" y="${y(a)}" width="${bw}" height="${pad.t+ih-y(a)}" rx="3" fill="var(--yel)" stroke="var(--line)"/>`:"").join("");
+ const pts=rv.map((r,i)=>r==null?null:[x(i),y(r)]).filter(Boolean);
+ const line=pts.length>1?`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`:"";
+ const dots=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--blue)"/>`).join("");
+ const lab=S.rows.map((r,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(W<520?r.w.replace("Week ","W"):r.w)}</text>`).join("");
+ chart.innerHTML=g+bars+line+dots+lab;
+}
+const ro=new ResizeObserver(draw);ro.observe(chart);
+let qr=null;
+function renderQR(){
+ $("qrbiz").textContent=v("biz","Your business name");
+ const box=$("qr");box.innerHTML="";
+ if(window.QRCode){try{qr=new QRCode(box,{text:v("link","https://rankedlocal.net"),width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){box.textContent="QR unavailable"}}
+ else box.innerHTML='<span class="small">QR loads online</span>';
+}
+function fields(){["biz","me","town","svc","link"].forEach(k=>{$(k).value=S[k]||""})}
+function all(){fields();renderTasks();renderHud();renderTable();draw();renderQR()}
+$("coach").innerHTML=coach.map(c=>`<details><summary>${esc(c[0])}</summary><p style="margin:8px 0 0">${esc(c[1])}</p></details>`).join("");
+["biz","me","town","svc","link"].forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.ex=false;save();renderTasks();renderHud();if(k==="biz"||k==="link")renderQR()}));
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.week=+b.dataset.w;save();renderTasks()});
+$("tasks").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;S.done[id]=e.target.checked?1:0;save();renderTasks();renderHud();if(e.target.checked){toast("+1. Nice work.");window.trk&&trk("hq_task",{id})}});
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){copy(scripts[b.dataset.copy]());window.trk&&trk("hq_copy",{what:b.dataset.copy})}});
+$("tbl").addEventListener("input",e=>{const t=e.target;if(t.dataset.r==null)return;S.rows[+t.dataset.r][t.dataset.c]=t.value===""?"":+t.value;S.ex=false;save();renderHud();draw();gapText()});
+$("comp").addEventListener("input",e=>{S.comp=e.target.value;save();gapText()});
+$("reset").addEventListener("click",()=>{S=structuredClone(blank);save();all();toast("Fresh start. Fill in your details.")});
+$("demo").addEventListener("click",()=>{S=structuredClone(sample);save();all();toast("Example loaded. Start fresh when you're ready.")});
+$("copyai").addEventListener("click",()=>{copy(PI);window.trk&&trk("hq_copy",{what:"ai"})});
+$("print").addEventListener("click",()=>{const c=$("qrc").outerHTML.replace(/id="[^"]*"/g,"");$("sheet").innerHTML=Array(8).fill(c).join("");window.trk&&trk("hq_print");try{window.print()}catch(e){toast("Use your browser's Print")}});
+window.trk&&trk("hq_open");
+all();
+}</script>
+</body></html>

@@ -128,7 +128,7 @@ details p{margin-top:10px;color:var(--mute)}
 .foot{background:#111316;color:#A9A296;font-size:14px;padding:22px max(5vw,16px)}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.card .row{margin-top:8px}.gauge{order:-1;flex-direction:row;gap:16px;padding:16px}.fig{max-width:150px;flex:none}.glabel{margin:0;text-align:left}.split,.fit,.final .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gauge{position:static}.stage{grid-template-columns:minmax(0,1fr)}.card .row{margin-top:8px}.gauge{order:-1;flex-direction:row;gap:16px;padding:16px}.fig{max-width:150px;flex:none}.glabel{margin:0;text-align:left}.split,.fit,.final .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}.nav a{display:none}}
 </style></head><body>
 
@@ -181,7 +181,7 @@ details p{margin-top:10px;color:var(--mute)}
      <li><b>Final check.</b> Retake the same 10 questions and compare your score.</li>
     </ol>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px">
-     <a class="btn buy" href="#">Get the guide for $19</a><span class="small">Instant PDF download, plus the free AI assistant setup.</span>
+     <a class="btn buy" href="#">Get the guide for $19</a><span class="small">Instant PDF download, plus the free AI assistant setup and your Ranked Local HQ tracker.</span>
     </div>
    </div>
   </div>
@@ -193,12 +193,12 @@ details p{margin-top:10px;color:var(--mute)}
   <div>
    <span class="pill">Free bonus with the guide</span>
    <h2 style="color:#fff;margin-top:12px">Your AI assistant setup</h2>
-   <p style="color:#D9D2C5;font-size:17px">A 15-minute setup that teaches your free ChatGPT or Claude account about your business. Then it writes your review texts, replies and posts for you as you work through the guide.</p>
+   <p style="color:#D9D2C5;font-size:17px">A 15-minute setup that teaches your free ChatGPT, Claude or Gemini account about your business. Then it writes your review texts, replies and posts for you as you work through the guide.</p>
    <ul class="blist">
     <li>Type <b>"start"</b> and it asks about your business, then walks you through each week and writes the text for you.</li>
     <li>Type <b>"check-in"</b> and it updates your weekly tracker.</li>
     <li>Type <b>"make a post about…"</b> and it drafts a post for a holiday, promo or shoutout.</li>
-    <li><b>You stay the boss.</b> Nothing posts, sends or spends without your "yes, post it."</li>
+    <li><b>You stay the boss.</b> It writes and designs. You read it and hit post. Nothing goes out without you.</li>
    </ul>
    <p class="small" style="color:#A9A296">Works with the free versions of ChatGPT, Claude and Gemini.</p>
   </div>
@@ -206,7 +206,7 @@ details p{margin-top:10px;color:var(--mute)}
    <div class="msg me">holiday post for Veterans Day. thank our veteran customers</div>
    <div class="msg ai">Here's your post. Caption: "To every veteran who's trusted us with your home: thank you for your service. From all of us at Cedar Ridge Plumbing in Vancouver." Want the Google version too?</div>
    <div class="post"><div class="pt">Thank you for your service.</div><div class="ps">Cedar Ridge Plumbing · Example</div><div class="mini"><i style="height:20%"></i><i style="height:33%"></i><i style="height:46%"></i><i style="height:59%"></i><i style="height:72%"></i><i style="height:85%"></i><i style="height:98%"></i></div></div>
-   <div class="msg me">yes, post it</div>
+   <div class="msg me">looks good. make the google version</div>
    <p class="small" style="color:#A9A296;margin:6px 0 0">Example with a fictional business.</p>
   </div>
  </div>
@@ -216,17 +216,13 @@ details p{margin-top:10px;color:var(--mute)}
  <div class="wrap split">
   <div>
    <h2>Is $19 worth it for you?</h2>
-   <p>Quick math with your own numbers, not industry averages. Rough guesses are fine. Then compare the answer to $19.</p>
-   <p class="small">The starting values are an example (a house cleaner), not a promise. Change them to yours.</p>
+   <p>Simple math with your own numbers. No industry averages, no projections.</p>
+   <p class="small">The starting value is an example (one house cleaning visit), not a promise. Change it to yours.</p>
   </div>
   <div class="calc">
-   <label for="cv">How much does a typical customer spend with you in a year? ($)</label>
-   <input id="cv" type="number" inputmode="decimal" min="0" value="1200">
-   <label for="cr">Out of 10 people who call or message you, how many end up buying?</label>
-   <input id="cr" type="number" inputmode="decimal" min="0" max="10" value="4">
-   <label for="ex">How many more calls or messages a month could a better Google listing bring? (Guess low.)</label>
-   <input id="ex" type="number" inputmode="decimal" min="0" value="3">
-   <div class="out"><div>Extra money per month if that happens</div><b id="mo">$1,440</b><div id="yr" class="small" style="color:#D9D2C5">About $17,280 a year</div></div>
+   <label for="cv">What do you make on one job, visit or sale? ($)</label>
+   <input id="cv" type="number" inputmode="decimal" min="0" value="150">
+   <div class="out"><div>New customers it takes to cover the guide</div><b id="mo">1</b><div id="yr" class="small" style="color:#D9D2C5">One extra customer covers it about 7 times over.</div></div>
   </div>
  </div>
 </section>
@@ -254,8 +250,8 @@ details p{margin-top:10px;color:var(--mute)}
   <details><summary>What format is it?</summary><p>A 13-page PDF. Read it on your phone, or print the tracker and review cards.</p></details>
   <details><summary>How long does it take?</summary><p>10 minutes to start, then about 20 minutes a week for four weeks. After that, the same 20 minutes keeps it going.</p></details>
   <details><summary>Will this guarantee I rank first on Google?</summary><p>No, and anyone who promises that is guessing. Google decides rankings based on many things, including your distance from the searcher. What this guide does is fix the parts you control: a complete profile, steady reviews, real photos and regular activity.</p></details>
-  <details><summary>Do I need any software?</summary><p>No. Your phone, your Google Business Profile login, and a free QR code generator for the review cards.</p></details>
-  <details><summary>Do I need a paid AI plan for the AI assistant bonus?</summary><p>No. The core setup works on the free plans of Claude and ChatGPT, within their usage limits. Extras like connecting your Google account or letting the AI use your browser depend on your plan, and the Setup Academy shows you how to turn them on safely.</p></details>
+  <details><summary>Do I need any software?</summary><p>No. Your phone and your Google Business Profile login. You also get Ranked Local HQ, a free page that fills your name and review link into every text, makes your QR review card, and tracks your numbers.</p></details>
+  <details><summary>Do I need a paid AI plan for the AI assistant bonus?</summary><p>No. The core setup works on the free plans of Claude, ChatGPT and Gemini, within their usage limits. Extras like letting the AI work in your browser depend on your plan. The setup guide shows you which switch unlocks what, and what to do when your AI says "I can't."</p></details>
   <details><summary>Can I use it for more than one business?</summary><p>It's licensed for your own business. If you manage several, reach out and we'll work something out.</p></details>
  </div>
 </section>
@@ -278,7 +274,7 @@ const SHARE_URL = "https://rankedlocal.net/score/";
 const Q=[
  {s:"Profile",q:"Can you log in to your business's Google listing (your Google Business Profile) yourself, today?",h:"Not 'my old web guy set it up.' You, with your own login.",fix:["Claim or recover your profile","Search your business on Google while signed in and choose 'Own this business?', or start at business.google.com. If someone else controls it, request access from there."]},
  {s:"Profile",q:"On your Google listing, is your business type as specific as it can be, with your main services listed?",h:"Example: 'Kitchen remodeler' is better than 'Contractor.'",fix:["Tighten your category","Pick the most specific primary category, then list each main service with a one-sentence description. Category is one of the biggest factors in which searches you appear for."]},
- {s:"Profile",q:"Do your name, address and phone match exactly on Google, your website and Facebook?",h:"Same spelling, same suite number, same phone.",fix:["Make your listings match","Pick one exact version of your name, address and phone, then update Google, your website, Facebook, Yelp, Bing Places and Apple Business Connect to match it."]},
+ {s:"Profile",q:"Do your name, address and phone match exactly on Google, your website and Facebook?",h:"Same spelling, same suite number, same phone.",fix:["Make your listings match","Pick one exact version of your name, address and phone, then update Google, your website, Facebook, Yelp, Bing Places and Apple Business to match it."]},
  {s:"Reviews",q:"Did you get at least one new Google review in the last 30 days?",h:"A recent review tells people you're open and still doing good work.",fix:["Ask five customers today","Text five recent customers a short, personal note with your review link. Copy the link from your profile's 'Ask for reviews' option. Ask everyone the same way and don't offer anything in return."]},
  {s:"Reviews",q:"Do you ask every customer for a review, the same way, every time?",h:"Like a saved text, a line you say at checkout, or a card at the counter.",fix:["Make asking automatic","Save a review-request text in your phone and send it the same day every job wraps up. A printed QR card at the counter or on invoices covers the rest."]},
  {s:"Reviews",q:"Have you replied to every review from the last 90 days, good and bad?",h:"Future customers read your replies.",fix:["Reply to every review","Keep it short and specific. Thank happy customers by name. For bad reviews, wait an hour, don't argue in public, and invite them to call you directly."]},
@@ -303,7 +299,7 @@ function render(){
  const q=Q[i];
  box.innerHTML='<div class="prog">'+Q.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>'+
   '<div class="qn">Question '+(i+1)+' of '+Q.length+' · '+q.s+'</div><div class="qt">'+q.q+'</div><div class="qh">'+q.h+'</div>'+
-  '<div class="opts">'+[["Yes",1],["No",0],["Not sure",2]].map(o=>'<button class="opt'+(a[i]===o[1]?' sel':'')+'" data-v="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
+  '<div class="opts">'+[["Yes",1],["No",0],["Not sure",2]].concat(i===0?[["I don't have one yet",3]]:[]).map(o=>'<button class="opt'+(a[i]===o[1]?' sel':'')+'" data-v="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
   '<div class="row"><button class="ghost" id="back"'+(i?'':' style="visibility:hidden"')+'>← Back</button><span class="small">"Not sure" counts as no. Worth checking.</span></div>';
  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(i===0&&!window._rlStarted){window._rlStarted=1;window.trk&&trk("quiz_start")}a[i]=+b.dataset.v;i++;render()});
  $("back").onclick=()=>{i=Math.max(0,i-1);render()};
@@ -322,7 +318,7 @@ function rlMount(score,fixes,tries){const slot=document.getElementById("rl-optin
 function results(){
  const v=score(),b=bands.find(x=>v>=x[0]&&v<=x[1]);
  if(window._rlStarted&&!window._rlDone){window._rlDone=1;window.trk&&trk("quiz_complete",{score:v})}
- const miss=Q.map((q,k)=>({q,k})).filter(o=>a[o.k]!==1);
+ const miss=Q.map((q,k)=>({q:(k===0&&a[0]===3)?Object.assign({},q,{fix:["Create your Google listing first","Go to business.google.com, add your business and pick your most specific category. Google will ask you to verify, often with a short video of your business. Most other fixes unlock once you're verified. The guide has a full start-from-zero page."]}):q,k})).filter(o=>a[o.k]!==1);
  const by={};miss.forEach(o=>by[o.q.s]=(by[o.q.s]||0)+1);
  const weakest=Object.keys(by).sort((x,y)=>by[y]-by[x])[0];
  const top=miss.slice(0,3);
@@ -340,8 +336,8 @@ function results(){
  const b2=$("quiz").querySelector(".buy2");if(CHECKOUT_URL)b2.href=CHECKOUT_URL;
 }
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
-function calc(){const cv=Math.max(0,+$("cv").value||0),cr=Math.min(10,Math.max(0,+$("cr").value||0)),ex=Math.max(0,+$("ex").value||0);const m=ex*(cr/10)*cv;$("mo").textContent=fmt(m);$("yr").textContent="About "+fmt(m*12)+" a year";}
-["cv","cr","ex"].forEach(id=>$(id).addEventListener("input",calc));
+function calc(){const cv=Math.max(0,+$("cv").value||0);if(!cv){$("mo").textContent="–";$("yr").textContent="Enter what one job, visit or sale is worth to you.";return}const n=Math.ceil(19/cv),x=cv/19;$("mo").textContent=n;$("yr").textContent=n===1?(x>=2?"One extra customer covers it about "+Math.floor(x).toLocaleString("en-US")+" times over.":"One extra customer covers it."):"It takes "+n+" extra customers to cover it.";}
+["cv"].forEach(id=>$(id).addEventListener("input",calc));
 calc();render();
 }
 </script>
