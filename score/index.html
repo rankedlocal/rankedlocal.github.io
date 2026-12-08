@@ -141,7 +141,7 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="why">
    <div><b>10 min</b><h3>Start today</h3><p>Three quick tasks on your phone: check your Google listing, text three past customers for a review, and write down where you're starting.</p></div>
    <div><b>20 min</b><h3>Then 20 minutes a week</h3><p>Four weeks, one topic a week. Every task says how long it takes, so you know what you're signing up for.</p></div>
-   <div><b>Copy &amp; paste</b><h3>The words are already written</h3><p>Review request texts, replies to good and bad reviews, a fill-in business description and 30 post ideas.</p></div>
+   <div><b>30+</b><h3>Texts, replies and posts already written</h3><p>Review request texts, replies to good and bad reviews, a fill-in business description and 30 post ideas.</p></div>
    <div><b>1 page</b><h3>See if it's working</h3><p>A simple weekly tracker: new reviews, review requests sent, posts, and calls from Google. One row a week.</p></div>
   </div>
   <div class="how">
@@ -187,7 +187,7 @@ details p{margin-top:10px;color:var(--mute)}
     <li>Type <b>"make a post about…"</b> and it drafts a post for a holiday, promo or shoutout.</li>
     <li><b>You stay the boss.</b> Nothing posts, sends or spends without your "yes, post it."</li>
    </ul>
-   <p class="small" style="color:#A9A296">Core setup works on the free plans of Claude and ChatGPT. Connecting Google and browser control depend on your plan.</p>
+   <p class="small" style="color:#A9A296">Works with the free versions of ChatGPT and Claude.</p>
   </div>
   <div class="chat" aria-label="Example conversation">
    <div class="msg me">holiday post for Veterans Day. thank our veteran customers</div>
@@ -237,7 +237,7 @@ details p{margin-top:10px;color:var(--mute)}
 <section class="band ice">
  <div class="wrap" style="max-width:820px">
   <h2>Questions</h2>
-  <details><summary>Is the quiz really free?</summary><p>Yes. No email, no signup. Your answers stay in your browser.</p></details>
+  <details><summary>Is the 2-minute check really free?</summary><p>Yes. No email, no signup. Your answers stay in your browser.</p></details>
   <details><summary>What format is it?</summary><p>A 12-page PDF. Read it on your phone, or print the tracker and review cards.</p></details>
   <details><summary>How long does it take?</summary><p>10 minutes to start, then about 20 minutes a week for four weeks. After that, the same 20 minutes keeps it going.</p></details>
   <details><summary>Will this guarantee I rank first on Google?</summary><p>No, and anyone who promises that is guessing. Google decides rankings based on many things, including your distance from the searcher. What this guide does is fix the parts you control: a complete profile, steady reviews, real photos and regular activity.</p></details>
@@ -263,16 +263,16 @@ details p{margin-top:10px;color:var(--mute)}
 const CHECKOUT_URL = "https://rankedlocal.gumroad.com/l/visibility-fix-kit";
 const SHARE_URL = "https://rankedlocal.net/score/";
 const Q=[
- {s:"Profile",q:"Is your Google Business Profile claimed and verified, and can you log in to it today?",h:"Not 'my old web guy set it up.' You, logged in.",fix:["Claim or recover your profile","Search your business on Google while signed in and choose 'Own this business?', or start at business.google.com. If someone else controls it, request access from there."]},
- {s:"Profile",q:"Is your primary category the most specific one that fits, with your main services listed?",h:"'Kitchen remodeler' beats 'Contractor.'",fix:["Tighten your category","Pick the most specific primary category, then list each main service with a one-sentence description. Category is one of the biggest factors in which searches you appear for."]},
+ {s:"Profile",q:"Can you log in to your business's Google listing (your Google Business Profile) yourself, today?",h:"Not 'my old web guy set it up.' You, with your own login.",fix:["Claim or recover your profile","Search your business on Google while signed in and choose 'Own this business?', or start at business.google.com. If someone else controls it, request access from there."]},
+ {s:"Profile",q:"On your Google listing, is your business type as specific as it can be, with your main services listed?",h:"Example: 'Kitchen remodeler' is better than 'Contractor.'",fix:["Tighten your category","Pick the most specific primary category, then list each main service with a one-sentence description. Category is one of the biggest factors in which searches you appear for."]},
  {s:"Profile",q:"Do your name, address and phone match exactly on Google, your website and Facebook?",h:"Same spelling, same suite number, same phone.",fix:["Make your listings match","Pick one exact version of your name, address and phone, then update Google, your website, Facebook, Yelp, Bing Places and Apple Business Connect to match it."]},
- {s:"Reviews",q:"Did you get at least one new Google review in the last 30 days?",h:"Recent reviews matter to the people reading them.",fix:["Ask five customers today","Text five recent customers a short, personal note with your review link. Copy the link from your profile's 'Ask for reviews' option. Ask everyone the same way and don't offer anything in return."]},
- {s:"Reviews",q:"Do you have a set way you ask every customer for a review?",h:"A script, a text template, a card at the counter.",fix:["Make asking automatic","Save a review-request text in your phone and send it the same day every job wraps up. A printed QR card at the counter or on invoices covers the rest."]},
+ {s:"Reviews",q:"Did you get at least one new Google review in the last 30 days?",h:"A recent review tells people you're open and still doing good work.",fix:["Ask five customers today","Text five recent customers a short, personal note with your review link. Copy the link from your profile's 'Ask for reviews' option. Ask everyone the same way and don't offer anything in return."]},
+ {s:"Reviews",q:"Do you ask every customer for a review, the same way, every time?",h:"Like a saved text, a line you say at checkout, or a card at the counter.",fix:["Make asking automatic","Save a review-request text in your phone and send it the same day every job wraps up. A printed QR card at the counter or on invoices covers the rest."]},
  {s:"Reviews",q:"Have you replied to every review from the last 90 days, good and bad?",h:"Future customers read your replies.",fix:["Reply to every review","Keep it short and specific. Thank happy customers by name. For bad reviews, wait an hour, don't argue in public, and invite them to call you directly."]},
- {s:"Activity",q:"Have you added new, real photos to your profile in the last 30 days?",h:"Your work, your team, your place. Not stock.",fix:["Shoot 10 photos this week","Take daylight phone photos of your team, your work up close, a before and after, and your sign or vehicle. Add 2 to 4 to your profile every month."]},
- {s:"Activity",q:"Have you published a post on your Google Business Profile in the last 14 days?",h:"Updates, offers or events right on your profile.",fix:["Post once a week on Google","A real photo and three sentences: what you did, where, and how to reach you. Five minutes, once a week."]},
- {s:"Activity",q:"Have you posted on your main social account in the last 7 days?",h:"Facebook, Instagram, wherever your customers are.",fix:["Plan next week's posts now","Pick three: a recent job, a customer question you answered, and a photo of your team. Write them all at once on Sunday."]},
- {s:"Website",q:"On a phone, does your website say what you do and where in the first screen, with tap-to-call?",h:"Open it on your phone right now and check.",fix:["Fix your first screen","Your homepage headline should say what you do and the area you serve. Make your phone number a tap-to-call link and put a quote or booking button right below it."]}
+ {s:"Activity",q:"Have you added new, real photos to your Google listing in the last 30 days?",h:"Your work, your team, your place. Not stock.",fix:["Shoot 10 photos this week","Take daylight phone photos of your team, your work up close, a before and after, and your sign or vehicle. Add 2 to 4 to your profile every month."]},
+ {s:"Activity",q:"Have you posted an update on your Google listing in the last 14 days?",h:"Google lets you post updates, offers and events right on your listing.",fix:["Post once a week on Google","A real photo and three sentences: what you did, where, and how to reach you. Five minutes, once a week."]},
+ {s:"Activity",q:"Have you posted on Facebook, Instagram or your main social page in the last 7 days?",h:"Wherever your customers actually spend time.",fix:["Plan next week's posts now","Pick three: a recent job, a customer question you answered, and a photo of your team. Write them all at once on Sunday."]},
+ {s:"Website",q:"Open your website on your phone. Without scrolling, can you see what you do, where, and a button to call?",h:"No website? Answer no.",fix:["Fix your first screen","Your homepage headline should say what you do and the area you serve. Make your phone number a tap-to-call link and put a quote or booking button right below it."]}
 ];
 const bands=[[0,40,"Invisible","People searching for what you do are likely landing on someone else first. Start with your profile basics."],[41,69,"On the Map","You show up, but your listing may lose the side-by-side comparison. Reviews and photos are your next move."],[70,89,"Local Contender","The foundation is there. Staying active each week is your edge now."],[90,100,"Neighborhood Favorite","Protect it with a weekly rhythm and keep an eye on your top competitor."]];
 const $=id=>document.getElementById(id);
@@ -304,14 +304,14 @@ function results(){
  const top=miss.slice(0,3);
  $("glabel").textContent=b[2];
  const nextB=bands.find(x=>x[0]>v);
- $("quiz").innerHTML='<div class="badge"><div><span>Your rank</span><b>'+b[2]+'</b></div><div class="bs">'+v+'<small>/100</small></div></div>'+
+ $("quiz").innerHTML='<div class="badge"><div><span>Your result</span><b>'+b[2]+'</b></div><div class="bs">'+v+'<small>/100</small></div></div>'+
   (nextB?'<p class="small" style="margin:8px 0 0">'+(nextB[0]-v<=10?'One more yes':'About '+Math.ceil((nextB[0]-v)/10)+' more yes answers')+' gets you to <b>'+nextB[2]+'</b>.</p>':'')+
   '<p style="margin-top:10px">'+b[3]+'</p>'+
   (top.length?'<h3>Your first '+(top.length===1?'fix':top.length+' fixes')+', free</h3>'+top.map(o=>'<div class="fix"><b>'+o.q.fix[0]+'</b><p>'+o.q.fix[1]+'</p></div>').join('')+
   (miss.length>3?'<p class="small">'+(miss.length-3)+' more gap'+(miss.length-3>1?'s':'')+' found. Weakest area: '+esc(weakest)+'.</p>':''):'<p>You answered yes to everything. Keep the weekly rhythm going.</p>')+
   '<div class="share"><button class="ghost" id="share">Copy my score</button><span class="small" id="shmsg">Know an owner who\'d score higher? Send it to them.</span></div><p style="margin-top:14px"><b>Want the step-by-step plan to raise it?</b> The $19 guide walks you through every fix, one week at a time, with the words already written.</p><div class="row"><button class="ghost" id="redo">↺ Retake</button><a class="btn buy2" href="#kit">Get the full plan · $19</a></div>';
  $("redo").onclick=()=>{a=[];i=0;render()};
- $("share").onclick=async()=>{const t="I scored "+v+"/100 on the Local Visibility Score. Rank: "+b[2]+". How easy is your business to find?"+(SHARE_URL?" "+SHARE_URL:"");try{await navigator.clipboard.writeText(t);$("shmsg").textContent="Copied. Paste it in a text or group chat."}catch(e){$("shmsg").textContent=t}};
+ $("share").onclick=async()=>{const t="I scored "+v+"/100 on a free 2-minute check of how easy my business is to find on Google ("+b[2]+"). Try yours:"+(SHARE_URL?" "+SHARE_URL:"");try{await navigator.clipboard.writeText(t);$("shmsg").textContent="Copied. Paste it in a text or group chat."}catch(e){$("shmsg").textContent=t}};
  const b2=$("quiz").querySelector(".buy2");if(CHECKOUT_URL)b2.href=CHECKOUT_URL;
 }
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
