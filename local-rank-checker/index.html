@@ -326,7 +326,7 @@ function render(){
   '<div class="qn">Question '+(i+1)+' of '+Q.length+' · '+q.s+'</div><div class="qt">'+q.q+'</div><div class="qh">'+q.h+'</div>'+
   '<div class="opts">'+[["Yes",1],["No",0],["Not sure",2]].concat(i===0?[["I don't have one yet",3]]:[]).map(o=>'<button class="opt'+(a[i]===o[1]?' sel':'')+'" data-v="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
   '<div class="row"><button class="ghost" id="back"'+(i?'':' style="visibility:hidden"')+'>← Back</button><span class="small">"Not sure" counts as no. Worth checking.</span></div>';
- box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(i===0&&!window._rlStarted){window._rlStarted=1;window.trk&&trk("quiz_start")}a[i]=+b.dataset.v;i++;render()});
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(i===0&&!window._rlStarted){window._rlStarted=1;window.trk&&trk("quiz_start")}a[i]=+b.dataset.v;if(i===0&&a[0]===3){a=[3];i=Q.length}else i++;render()});
  $("back").onclick=()=>{i=Math.max(0,i-1);render()};
  $("glabel").textContent=i?"Your score so far.":"Each yes adds 10 points.";
 }
@@ -343,6 +343,18 @@ function rlMount(score,fixes,tries){const slot=document.getElementById("rl-optin
 function results(){
  const v=score(),b=bands.find(x=>v>=x[0]&&v<=x[1]);
  if(window._rlStarted&&!window._rlDone){window._rlDone=1;window.trk&&trk("quiz_complete",{score:v})}
+ if(a[0]===3){
+  $("glabel").textContent="Starting from zero";
+  const zf=[["Create your Google listing","Go to business.google.com, add your business name and pick your most specific category (\"Kitchen remodeler\", not \"Contractor\"). It's free."],["Get verified","Google will ask you to prove the business is real, often with a short phone video of your sign, your truck or your tools. Most other fixes unlock once you're verified."],["Ask your first 5 customers for a review","Once you're live, text five happy customers your review link the same day you finish a job. Five real reviews is a solid start."]];
+  $("quiz").innerHTML='<div class="badge"><div><span>Your result</span><b>Step 1</b></div><div class="bs" style="font-size:28px">No listing yet</div></div>'+
+  '<p style="margin-top:10px">Good news: that\'s the easiest place to start. Every other question in this check is about your Google listing, so we skipped them. Here\'s what to do first.</p>'+
+  '<h3>Your first 3 steps, free</h3>'+zf.map(f=>'<div class="fix"><b>'+f[0]+'</b><p>'+f[1]+'</p></div>').join('')+
+  '<div id="rl-optin" class="rl-optin"><label>Want this in your inbox?</label><p>I\'ll send these 3 steps, plus a few short notes on getting your listing live. Unsubscribe anytime.</p><div id="rl-optin-slot"><p class="small">Loading…</p></div></div>'+
+  '<p style="margin-top:14px"><b>Come back once your listing is live</b> and take the full check. The $19 guide has a start-from-zero page, then a week-by-week plan with the texts and posts already written.</p><div class="row"><button class="ghost" id="redo">↺ Retake</button><a class="btn buy2" href="#kit">Get the full plan · $19</a></div>';
+  rlMount(0,zf.map(f=>f[0]));
+  $("redo").onclick=()=>{rlPark();a=[];i=0;render()};
+  const z2=$("quiz").querySelector(".buy2");if(CHECKOUT_URL)z2.href=CHECKOUT_URL;
+  return}
  const miss=Q.map((q,k)=>({q:(k===0&&a[0]===3)?Object.assign({},q,{fix:["Create your Google listing first","Go to business.google.com, add your business and pick your most specific category. Google will ask you to verify, often with a short video of your business. Most other fixes unlock once you're verified. The guide has a full start-from-zero page."]}):q,k})).filter(o=>a[o.k]!==1);
  const by={};miss.forEach(o=>by[o.q.s]=(by[o.q.s]||0)+1);
  const weakest=Object.keys(by).sort((x,y)=>by[y]-by[x])[0];
