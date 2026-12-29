@@ -11,7 +11,7 @@
    PICTURE ten rising bars that light cobalt as you answer, top bar in signal yellow
    COLOUR carbon #17191D and bone #F2ECE1 fields, vermilion #F0543F actions, cobalt #465CEB bars, signal yellow #E2E84A highlights
    TYPE Bebas Neue display + Inter text
-   LAYOUT laptop: title band, then quiz card left and gauge right; phone: title, gauge, question */
+   LAYOUT laptop: title band, then quiz card left and gauge right; phone: title, question, gauge (Dec 29: opens on Q1, intro moved below) */
 :root{color-scheme:light dark;--bg:light-dark(#F2ECE1,#111316);--ink:light-dark(#17191D,#F2ECE1);--mute:light-dark(#5E5A54,#B3ACA0);--deep:#17191D;--teal:#465CEB;--cyan:#F0543F;--ice:light-dark(#E9E1D3,#1E2126);--line:light-dark(#D9CFBF,#33363C);--card:light-dark(#FBF8F2,#1B1E22);--sand:#E2E84A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -128,7 +128,7 @@ details p{margin-top:10px;color:var(--mute)}
 .foot{background:#111316;color:#A9A296;font-size:14px;padding:22px max(5vw,16px)}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.gauge{position:static}.stage{grid-template-columns:minmax(0,1fr)}.bars{height:64px;gap:4px}.meter{max-width:150px}.mnum{margin-top:6px}.mnum b{font-size:44px}.card .row{margin-top:8px}.gauge{order:-1;flex-direction:row;gap:16px;padding:16px}.fig{max-width:150px;flex:none}.glabel{margin:0;text-align:left}.split,.fit,.final .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gauge{position:static}.stage{grid-template-columns:minmax(0,1fr)}.bars{height:64px;gap:4px}.meter{max-width:150px}.mnum{margin-top:6px}.mnum b{font-size:44px}.card .row{margin-top:8px}.gauge{order:1;flex-direction:row;gap:16px;padding:16px}.fig{max-width:150px;flex:none}.glabel{margin:0;text-align:left}.split,.fit,.final .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}.nav a{display:none}}
 </style></head><body>
 
@@ -136,16 +136,18 @@ details p{margin-top:10px;color:var(--mute)}
  <div class="wrap">
   <nav class="nav"><div class="logo">RANKED <b>LOCAL</b></div><a href="#kit">The $19 guide</a></nav>
   <h1>Local rank checker: why you're not in Google's top 3</h1>
-  <p class="lead">Most rank checkers tell you <b>where</b> you rank. This one tells you <b>why</b>. Answer 10 yes-or-no questions about your Google listing and you get a score out of 100, plus the 3 fixes that move you up first. About 2 minutes, free, no email.</p>
-  <p style="margin:18px 0 0"><a class="btn" id="rl-start" href="#quiz" style="background:#E2E84A;color:#17191D">Start the free check &darr;</a></p>
-  <p id="bulb" style="margin:16px 0 0;padding:12px 16px;border-left:5px solid #E2E84A;background:rgba(255,255,255,.07);border-radius:10px;max-width:680px">Want your actual spot first? <a href="#check-rank" style="color:#E2E84A">Here's the free 30-second way</a>. Then come back and find out why.</p>
-  <details style="margin:12px 0 0;max-width:680px;font-size:16px;opacity:.9"><summary style="cursor:pointer">Wait, what's a "Google listing"?</summary><p style="margin:8px 0 0">It's the box with your name, stars, hours, photos and map pin that pops up when someone Googles you. Google calls it a Business Profile. It's free, and you can run it yourself from your phone. Not sure if you have one? Answer the questions anyway. "Not sure" counts as a no, and that's useful to know.</p></details>
+  <p class="lead" style="margin-bottom:4px">Free check: 10 yes-or-no questions, about 2 minutes, no email. Question 1 is right below.</p>
   <div class="stage">
    <div class="card" id="quiz" aria-live="polite"></div>
    <div class="gauge">
     <div class="meter"><div class="bars" id="bars"><i style="height:14%"></i><i style="height:23%"></i><i style="height:33%"></i><i style="height:42%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:71%"></i><i style="height:80%"></i><i style="height:90%"></i><i style="height:99%"></i></div><div class="mnum"><b id="score">0</b><span>out of 100</span></div></div>
     <div class="glabel" id="glabel">Each yes adds 10 points.</div>
    </div>
+  </div>
+  <div style="margin-top:26px;max-width:680px">
+  <p class="lead">Most rank checkers tell you <b>where</b> you rank. This one tells you <b>why</b>. Answer 10 yes-or-no questions about your Google listing and you get a score out of 100, plus the 3 fixes that move you up first. About 2 minutes, free, no email.</p>
+  <p id="bulb" style="margin:16px 0 0;padding:12px 16px;border-left:5px solid #E2E84A;background:rgba(255,255,255,.07);border-radius:10px;max-width:680px">Want your actual spot first? <a href="#check-rank" style="color:#E2E84A">Here's the free 30-second way</a>. Then come back and find out why.</p>
+  <details style="margin:12px 0 0;max-width:680px;font-size:16px;opacity:.9"><summary style="cursor:pointer">Wait, what's a "Google listing"?</summary><p style="margin:8px 0 0">It's the box with your name, stars, hours, photos and map pin that pops up when someone Googles you. Google calls it a Business Profile. It's free, and you can run it yourself from your phone. Not sure if you have one? Answer the questions anyway. "Not sure" counts as a no, and that's useful to know.</p></details>
   </div>
  </div>
 </header>
